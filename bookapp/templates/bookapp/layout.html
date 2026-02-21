@@ -1,0 +1,20 @@
+<div style="margin-bottom: 12px;">
+  <a href="{% url 'book_list' %}">Books</a> |
+  <a href="{% url 'book_stats' %}">Statistics</a>
+</div>
+
+{% if not user.is_authenticated %}
+  <a href="{% url 'register' %}">Register</a> |
+  <a href="{% url 'login' %}">Log in</a>
+{% else %}
+  Hello, {{ user.username }}
+
+  <form method="post" action="{% url 'logout' %}" style="display:inline;">
+    {% csrf_token %}
+    <button type="submit">Log out</button>
+  </form>
+{% endif %}
+
+<hr/>
+
+{% block content %}{% endblock content %}
